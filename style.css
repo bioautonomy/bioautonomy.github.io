@@ -1,0 +1,142 @@
+/* Fonts */
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-weight: 100 600;
+  font-display: swap;
+  src: url('fonts/roboto-mono.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: italic;
+  font-weight: 100 600;
+  font-display: swap;
+  src: url('fonts/roboto-mono-italic.woff2') format('woff2');
+}
+
+/* Generic */
+:root {
+    --bg: #f0f0f0;
+    --fg: #000000;
+    --faded: #00000066;
+    --select: #00000011;
+}
+
+:root:has(#theme:checked) {
+    --bg: #000000;
+    --fg: #f0f0f0;
+    --faded: #f0f0f066;
+    --select: #f0f0f011;
+}
+
+* {
+    font-family: 'Roboto Mono', monospace; 
+    font-size: 0.95rem;
+    letter-spacing: -0.045rem;
+    font-weight: 300;
+    color: var(--fg);
+    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+    -o-hyphens: auto;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+@media (max-width: 768px) {
+    * {
+        font-size: 0.9rem;
+        letter-spacing: -0.035rem;
+    }
+}
+
+body {
+    background-color: var(--bg);
+}
+
+* {
+    -ms-overflow-style: none;
+    scrollbar-width: none; 
+}
+
+*::-webkit-scrollbar { 
+    display: none; 
+}
+
+/* Text */
+h1 {
+    font-weight: 500;
+    margin-top: 0.95rem;
+    margin-bottom: 0.475rem;
+}
+
+h2 {
+    font-weight: 400;
+    margin-top: 0.95rem;
+    margin-bottom: 0.475rem;
+}
+
+p {
+    padding-bottom: 0.475rem;
+}
+
+b {
+    font-weight: 400;
+}
+
+li {
+    margin-left: 2rem;
+}
+
+a {
+    text-decoration: none;
+    font-weight: 400;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Theme */
+#theme {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    appearance: none;
+    position: fixed;
+    width: 2.2rem;
+    height: 1.2rem;
+    padding: 0.15rem;
+    border: 1px solid var(--fg);
+    background: var(--bg);
+    cursor: pointer;
+}
+
+#theme::before {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 100%;
+    background: var(--fg);
+    transition: transform 0.2s;
+}
+
+#theme:checked::before {
+    transform: translateX(100%);
+}
+
+#theme:focus-visible {
+    outline: 1px solid var(--fg);
+    outline-offset: 2px;
+}
+
+/* Other */
+::selection {
+    background: var(--select);
+}

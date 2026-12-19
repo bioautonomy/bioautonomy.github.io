@@ -1,0 +1,81 @@
+/* Layout */
+total {
+    display: block;
+    max-width: min(48rem, calc(95% - 4rem));
+    margin: auto;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+
+.back {
+    margin-top: 3rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.two {
+    display: grid;
+    gap: 0.95rem;
+    margin-bottom: 0.475rem;
+}
+
+@media (min-width: 768px) {
+    .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+.steps {
+    display: grid;
+    gap: 0.95rem;
+    margin-bottom: 0.475rem;
+}
+
+.step {
+    display: grid;
+    gap: 0.475rem;
+}
+
+@media (min-width: 768px) {
+    .steps {
+        gap: 20px;
+    }
+
+    .step {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .step:nth-child(even) > .text {
+        order: 2;
+    }
+}
+
+/* Graph */
+.e2-graph { position: relative; height: 17rem; margin: 1.5rem 0 2.5rem 2.5rem; }
+.e2-graph svg { width: 100%; height: 100%; overflow: visible; }
+.e2-graph svg * { vector-effect: non-scaling-stroke; fill: none; stroke: var(--fg); stroke-width: 2; }
+.e2-graph rect { fill: var(--select); stroke: none; }
+.e2-graph .grid { stroke-width: 1; stroke-opacity: 0.12; }
+.e2-graph .frame { stroke-width: 1; stroke-opacity: 0.35; stroke-dasharray: 2 3; }
+.e2-graph span { position: absolute; right: calc(100% + 0.4rem); transform: translateY(-50%); font-size: 0.75rem; white-space: nowrap; }
+.e2-graph span.x { right: auto; top: calc(100% + 0.3rem); transform: translateX(-50%); }
+.e2-label { font-weight: 400; margin: -1rem 0 1rem 2.5rem; text-align: center; }
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px black solid;
+    padding-bottom: 0.475rem;
+}
